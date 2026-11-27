@@ -1,0 +1,17 @@
+@font-face {
+    font-family: "Maple Mono";
+    src: url("/fonts/MapleMonoNormal-Medium.ttf.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+code,
+kbd,
+samp,
+pre,
+.chroma,
+.highlight {
+    font-family: "Maple Mono", monospace;
+    font-weight: 500;
+}

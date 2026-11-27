@@ -1,0 +1,93 @@
+baseURL: https://blog.myncdw.top/
+locale: zh-cn
+defaultContentLanguage: zh-cn
+title: myncdw-blog
+theme: ["PaperMod"]
+
+languages:
+  zh-cn:
+    label: 简体中文
+    locale: zh-Hans-CN
+    weight: 1
+
+# 中文文章的字数和阅读时间计算
+hasCJKLanguage: true
+
+# 生成 robots.txt
+enableRobotsTXT: true
+
+params:
+  # SEO 相关
+  env: production
+  description: "个人技术笔记与记录"
+  author: "myncdw"
+
+  # 外观
+  defaultTheme: auto
+
+  # 文章页面
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowBreadCrumbs: true
+  ShowPostNavLinks: true
+  ShowShareButtons: false
+
+  # 文章内目录
+  showtoc: true
+  tocopen: true
+  UseHugoToc: true
+
+  # 首页介绍
+  homeInfoParams:
+    Title: "myncdw-blog"
+    Content: "主要是我个人的笔记"
+
+  # 首页文章来源
+  mainSections:
+    - ai
+    - linux
+    - windows
+
+  # 禁用 PaperMod 的 Highlight.js
+  assets:
+    disableHLJS: true
+
+
+markup:
+  # TOC从H1开始
+  tableOfContents:
+    startLevel: 1
+    endLevel: 6
+    ordered: false
+  # 高亮
+  highlight:
+    codeFences: true
+    guessSyntax: false
+    noClasses: true
+    style: nord
+    lineNos: true
+    tabWidth: 4
+
+
+# 顶部导航栏
+menu:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 1
+
+    - identifier: catalog
+      name: 目录
+      url: /catalog/
+      weight: 10
+
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 20
+
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 100

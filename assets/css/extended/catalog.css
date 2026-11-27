@@ -1,0 +1,98 @@
+.catalog-tree,
+.catalog-tree ul {
+    list-style: none;
+    margin: 0.4rem 0;
+    padding-left: 1.4rem;
+}
+
+.catalog-tree {
+    padding-left: 0;
+}
+
+.catalog-tree li {
+    margin: 0.35rem 0;
+}
+
+.catalog-tree summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* 文件夹图标：未打开显示 📁，打开显示 📂 */
+.folder-icon {
+    margin-right: 0.3rem;
+}
+
+.folder-icon-open {
+    display: none;
+}
+
+details[open] > summary .folder-icon-closed {
+    display: none;
+}
+
+details[open] > summary .folder-icon-open {
+    display: inline;
+}
+
+.catalog-tree a {
+    text-decoration: none;
+}
+
+.catalog-tree a:hover {
+    text-decoration: underline;
+}
+
+/* 文件夹图标 */
+.catalog-folder-icon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.catalog-folder-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* 根据展开状态切换图标 */
+.catalog-folder-icon .icon-open {
+    display: none;
+}
+
+.catalog-tree details[open] > summary .icon-closed {
+    display: none;
+}
+
+.catalog-tree details[open] > summary .icon-open {
+    display: block;
+}
+
+/* 标题与图标对齐 */
+.catalog-tree summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
+
+.catalog-tree summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 文章图标 */
+.catalog-article {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.catalog-article svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}

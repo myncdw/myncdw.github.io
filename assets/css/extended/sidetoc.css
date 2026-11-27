@@ -1,0 +1,53 @@
+/* 加宽带有侧边 TOC 的文章页面 */
+.main:has(.post-single .toc) {
+    width: min(60vw, 1920px);
+    max-width: 1920px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 默认使用单列布局，适合手机和平板 */
+.post-single {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 24px;
+}
+
+/* TOC 基础布局 */
+.post-single .toc {
+    height: fit-content;
+    grid-row: span 3;
+}
+
+/* 桌面端使用双列布局 */
+@media (min-width: 1200px) {
+    .post-single {
+        grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+    }
+
+    /* TOC 放在右侧并保持悬浮 */
+    .post-single .toc {
+        grid-column: 2;
+        position: sticky;
+        top: 20px;
+        align-self: start;
+    }
+
+    /* 文章内容放在左侧 */
+    .post-single .post-header,
+    .post-single .entry-cover,
+    .post-single .post-content,
+    .post-single .post-footer {
+        grid-column: 1;
+        width: 100%;
+    }
+}
+
+/* TOC 内容过长时允许独立滚动 */
+.post-single .toc #TableOfContents {
+    max-height: 70vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-left: 20px;
+}

@@ -1,0 +1,93 @@
+{{- $sections := .ByTitle -}}
+{{- $orderedSections := slice -}}
+
+{{/* 第一轮：收集包含中文的分类 */}}
+{{- range $sections -}}
+    {{- if findRE `\p{Han}` .LinkTitle -}}
+        {{- $orderedSections = $orderedSections | append . -}}
+    {{- end -}}
+{{- end -}}
+
+{{/* 第二轮：收集不包含中文的分类 */}}
+{{- range $sections -}}
+    {{- if not (findRE `\p{Han}` .LinkTitle) -}}
+        {{- $orderedSections = $orderedSections | append . -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if gt (len $orderedSections) 0 }}
+<ul class="catalog-tree">
+    {{- range $orderedSections }}
+        {{- $section := . }}
+
+        <li>
+            <details>
+                <summary>
+                    <span class="catalog-folder-icon" aria-hidden="true">
+                        <svg class="icon-closed" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                        </svg>
+                
+                        <svg class="icon-open" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                    </span>
+                    {{ $section.LinkTitle }}
+                </summary>
+
+                {{/* 当前分类下的文章 */}}
+                {{- $pages := $section.RegularPages.ByTitle -}}
+                {{- $orderedPages := slice -}}
+
+                {{- range $pages -}}
+                    {{- if findRE `\p{Han}` .LinkTitle -}}
+                        {{- $orderedPages = $orderedPages | append . -}}
+                    {{- end -}}
+                {{- end -}}
+
+                {{- range $pages -}}
+                    {{- if not (findRE `\p{Han}` .LinkTitle) -}}
+                        {{- $orderedPages = $orderedPages | append . -}}
+                    {{- end -}}
+                {{- end -}}
+
+                {{- if gt (len $orderedPages) 0 }}
+                <ul>
+                    {{- range $orderedPages }}
+                    <li>
+                        <a class="catalog-article" href="{{ .RelPermalink }}">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6"/>
+                                <path d="M8 13h8"/>
+                                <path d="M8 17h8"/>
+                                <path d="M8 9h2"/>
+                            </svg>
+                            <span>{{ .LinkTitle }}</span>
+                        </a>
+                    </li>
+                    {{- end }}
+                </ul>
+                {{- end }}
+
+                {{/* 递归处理下一级分类 */}}
+                {{- with $section.Sections }}
+                    {{ partial "catalog-tree.html" . }}
+                {{- end }}
+            </details>
+        </li>
+    {{- end }}
+</ul>
+{{- end }}
