@@ -73,6 +73,24 @@ jobs:
         # --gc     ：构建后清理未使用的缓存文件（garbage collect）
         # --minify ：压缩 HTML/CSS/JS 输出，减小体积、加快加载
 
+      # 检查 Hugo 是否生成了必要的页面
+      - name: Verify generated files
+        shell: bash
+        run: |
+          for file in \
+            index.html \
+            about/index.html \
+            catalog/index.html \
+            fonts/MapleMonoNormal-Medium.ttf.woff2
+          do
+            if [ ! -s "public/$file" ]; then
+              echo "::error::Missing public/$file"
+              exit 1
+            fi
+
+            echo "Found: public/$file"
+          done
+
       # 步骤 5：把 ./public 打包成 artifact，供后续 deploy 任务使用
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
