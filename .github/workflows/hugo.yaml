@@ -1,0 +1,99 @@
+
+# ============================================================
+# GitHub Actions 工作流：自动构建 Hugo 博客并部署到 GitHub Pages
+# ------------------------------------------------------------
+# 整体流程：
+#   1. 当 main 分支收到 push（或手动触发）时启动
+#   2. build 任务：拉取代码 → 安装 Hugo → 生成静态站点 → 打包上传
+#   3. deploy 任务：把构建产物发布到 GitHub Pages
+# 
+# 方便我学习
+# ============================================================
+
+# 工作流名称，会显示在 GitHub 仓库的 Actions 标签页中
+name: Build and deploy
+
+# 触发条件（triggers）
+on:
+  push:
+    # 仅当推送到 main 分支时触发（避免其他分支的推送也跑 CI）
+    branches:
+      - main
+  # 允许在 Actions 页面手动点击 "Run workflow" 按钮触发
+  workflow_dispatch:
+
+# 权限声明：遵循最小权限原则，只开放本工作流真正需要的权限
+permissions:
+  contents: read      # 读取仓库内容（checkout 需要）
+  pages: write        # 写入 GitHub Pages（部署产物需要）
+  id-token: write     # 生成 OIDC 令牌，用于向 Pages 服务证明身份
+
+# 并发控制：同一时刻只允许一个 "pages" 组的部署在跑
+concurrency:
+  group: pages
+  # false = 排队等待，不取消正在进行的部署（true 则会取消旧的，只保留最新）
+  cancel-in-progress: false
+
+# ==================== 任务定义 ====================
+jobs:
+  # ---------- 任务一：构建 ----------
+  build:
+    # 运行环境：GitHub 提供的 Ubuntu 最新版虚拟机
+    runs-on: ubuntu-latest
+
+    steps:
+      # 步骤 1：检出（下载）仓库代码到虚拟机
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # 递归拉取 Git 子模块（Hugo 主题通常以 submodule 方式引入）
+          submodules: recursive
+          # 拉取完整提交历史（默认浅克隆），Hugo 的 .Lastmod 等功能需要
+          fetch-depth: 0
+
+      # 步骤 2：初始化 GitHub Pages 环境（读取 Pages 配置、校验设置）
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      # 步骤 3：安装 Hugo 静态站点生成器
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          # 自动获取最新版 Hugo Extended
+          hugo-version: 'latest'
+          # Extended 版本支持 SCSS/Sass 编译（PaperMod 等主题需要）
+          extended: true
+
+      # 步骤 4：执行 Hugo 构建，生成静态站点到 ./public 目录
+      - name: Build
+        env:
+          # 声明为生产环境，Hugo 会启用生产相关配置（如统计、压缩）
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify
+        # --gc     ：构建后清理未使用的缓存文件（garbage collect）
+        # --minify ：压缩 HTML/CSS/JS 输出，减小体积、加快加载
+
+      # 步骤 5：把 ./public 打包成 artifact，供后续 deploy 任务使用
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  # ---------- 任务二：部署 ----------
+  deploy:
+    # 依赖关系：必须等 build 任务成功完成后才执行
+    needs: build
+    runs-on: ubuntu-latest
+
+    # 指定部署到名为 github-pages 的环境
+    # url 会把部署后的站点地址显示在 Actions 总结页中
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # 从上一步上传的 artifact 中取出站点内容，发布到 GitHub Pages
+      - name: Deploy
+        # id 用于在上方 environment.url 中引用本步骤的输出
+        id: deployment
+        uses: actions/deploy-pages@v5
