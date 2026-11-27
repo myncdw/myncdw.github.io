@@ -13,7 +13,7 @@ tags:
 
 给Xbox主机加速用
 
-# ❌ 安装OpenClash来代理
+# X 安装OpenClash来代理
 
 失败原因：性能不够，总是卡死
 
@@ -38,7 +38,7 @@ tags:
 
 **以下方案均需要另一台电脑**
 
-# ❌ 安装WireGuard
+# X 安装WireGuard
 
 失败原因：太复杂了，没有必要，且用不了
 
@@ -92,7 +92,7 @@ lan → vpn：ACCEPT
 vpn → wan：ACCEPT（允许 VPN 出口访问公网）
 ```
 
-# ❌ 更改网关
+# X 更改网关
 
 失败原因：会影响另一台电脑的使用
 
@@ -187,7 +187,7 @@ EOF
 
 访问网址即可
 
-# ✅redsocks
+# ✔ redsocks
 
 这是一个最完美的方案
 
@@ -380,3 +380,10 @@ EOF
 ```
 
 访问网址即可，即`https://<IP地址>/cgi-bin/proxy.sh`
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

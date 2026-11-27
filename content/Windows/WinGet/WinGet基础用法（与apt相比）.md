@@ -105,3 +105,10 @@ WinGet 的 `export` / `import` 是一等公民，设计目的就是**在新机�
 | **包的实际形态** | MSI / EXE / MSIX / 便携版等**异构安装包**                    | 统一的 `.deb` 格式，由 dpkg/apt 体系管理            |
 
 WinGet 的定位更接近“统一的安装启动器”，而非 apt 那种深入系统底层的包管理系统。理解这一点，就能明白为什么 `apt autoremove`、`apt purge`、`apt dist-upgrade` 这些在 apt 中至关重要的命令，在 WinGet 中找不到一一对应的替代——它们所解决的问题，在 Windows 的安装包生态中**根本不属于包管理器负责的范畴**。
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

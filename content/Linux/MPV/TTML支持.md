@@ -149,3 +149,10 @@ flowchart TD
 - 依赖文件同名约定，不支持通过参数指定任意 TTML 路径。
 - `TRANSLATION_OFFSET` 只改样式里的 `MarginV`，但原文与译文在同一个 `Dialogue` 行内，该值对渲染没有效果；真正生效的是原文行 `MarginV`（`MARGIN_BOTTOM`）、字号（`FONT_SIZE` / `TRANSLATION_SIZE`）与行内 `\N`。
 - 挂载后会在 `track-list` 中留下一条外部字幕轨；异常退出（崩溃、强杀）时临时 ASS 可能残留，属正常现象。
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

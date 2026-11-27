@@ -25,9 +25,21 @@ disableShare: true
 
 ## 本站使用了什么
 
-本站使用[Huge](https://gohugo.io/)和[PaperMod主题](https://themes.gohugo.io/themes/hugo-papermod/)
+- [Hugo](https://gohugo.io/)：静态网站生成器，采用 Apache License 2.0
+- [PaperMod主题](https://themes.gohugo.io/themes/hugo-papermod/)：Hugo 主题，采用 MIT Licens
+- [Maple Mono](https://github.com/subframe7536/maple-font)：代码字体，采用 SIL Open Font License 1.1
 
-代码块的字体使用的是[Maple Mono](https://github.com/subframe7536/maple-font)
+## 内容许可
+
+除另有说明外，本站原创文章及原创图表均采用
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)许可协议
+
+
+你可以自由转载、分享、修改和翻译本站内容，包括将其用于商业用途，
+但需要注明作者及来源，并在分享改编作品时采用相同的许可协议
+
+第三方图片、字体、商标及引用内容不属于上述授权范围，
+应遵循其各自适用的版权及许可协议
 
 # 关于我
 

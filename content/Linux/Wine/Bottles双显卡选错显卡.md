@@ -54,3 +54,10 @@ lspci -nn | grep -E 'VGA|Display|3D'
 - 找到`选项`，点击`设置`
 - 划到页面底部，倒数第二个`环境变量`
 - 填写`MESA_VK_DEVICE_SELECT=<显卡的PCI>!`，例如`MESA_VK_DEVICE_SELECT=1002:7550!`
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

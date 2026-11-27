@@ -115,3 +115,10 @@ scp -i ~/.ssh/id_ed25519 file.txt user@192.168.1.100:/home/user/
 - **远程目录：** 目标目录通常需要事先存在，并且当前远程用户必须具有相应的写入权限。
 - **路径中的空格：** 建议使用引号包裹路径，例如 `scp "my file.txt" user@192.168.1.100:/home/user/`。
 - **协议兼容性：** OpenSSH 9.0 及之后版本的 SCP 默认使用 SFTP 协议进行传输。遇到只支持旧版 SCP 协议的服务器时，可以尝试 `-O` 选项。
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

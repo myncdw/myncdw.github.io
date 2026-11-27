@@ -129,3 +129,10 @@ ExecStart=/path/to/venv/bin/python /path/to/script.py
 - **服务间依赖**：使用 `Requires=` 或 `After=` / `Before=` 控制启动顺序。
 - **重启动态**：`Restart=always` 加上 `RestartSec=5` 可设置重启等待时间。
 - **调试**：临时前台运行服务（不守护）可使用 `ExecStart=` 配合 `Type=simple` 并查看终端输出，但通常通过 `journalctl` 更安全。
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

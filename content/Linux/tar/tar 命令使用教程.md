@@ -135,3 +135,10 @@ tar -czf project.tar.gz ./project --exclude=node_modules --exclude='*.log'
   ```bash
   tar -czf - ./bigdir | pv | dd of=backup.tar.gz
   ```
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

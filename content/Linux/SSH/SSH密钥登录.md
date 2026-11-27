@@ -158,3 +158,10 @@ Host nas
 `Host nas`中的`nas`就是别名，可以随意修改
 
 后续使用`ssh nas`就可以连接了
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

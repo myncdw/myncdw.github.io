@@ -275,3 +275,10 @@ OpenWrt新版的包管理器已经换成了apk，在登录后会用表格展示o
 ```
 
 假设在主路由这里，OpenWrt的IP地址是`192.168.2.100`，那么以后就可以直接访问这个地址，而不是先连接到OpenWrt下，再连接
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->

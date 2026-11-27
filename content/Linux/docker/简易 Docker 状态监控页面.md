@@ -138,3 +138,10 @@ curl -s http://127.0.0.1:8088/docker/ | grep -q 'DOCKER 状态' && echo page-ok 
 | `curl .../docker-api/version` 返回 404 | `proxy_pass` 末尾漏了 `/`          | 补上后 `nginx -t && systemctl reload nginx` |
 | 页面空白，控制台报 CORS/混合内容       | 用了 `file://` 打开，或直连 2375   | 改走 nginx 的 `/docker-api` 同源路径        |
 | 端口链接打不开                         | 端口未映射到宿主机，或被防火墙拦截 | 确认 `docker ps` 里存在 `0.0.0.0:xxxx->`    |
+
+<!-- CC-LICENSE-BEGIN -->
+
+---
+[![CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-000000?style=flat-square&labelColor=000000)](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)
+
+<!-- CC-LICENSE-END -->
