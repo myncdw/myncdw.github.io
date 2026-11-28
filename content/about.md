@@ -2,32 +2,36 @@
 title: "关于"
 description: "关于本站以及我自己"
 date: 2026-11-27
-ShowBreadCrumbs: false
-ShowPostNavLinks: false
-disableShare: true
+ShowToc: false
+ShowWordCount: false
+hidemeta: false
+ShowReadingTime: false
 ---
 
 # 关于本站
 
 ## 内容
 
-所有内容均使用
+这里主要记录我自己的笔记，部分内容可能只适合我自己
 
-这里主要记录我自己的笔记
-
-推荐使用[目录](/catalog/)查找文章
+推荐使用[目录](/catalog/)查找文章，或使用[搜索](/search/)
 
 所有内容都写了`Why？`，以便理解这篇文章是为了解决什么问题
 ~~当然有些我实在编不出的会让ai替我瞎编~~
 
-部分文章由AI生成，由AI生成的文章都是经过核对验证的
+## 有关AI
+
+部分文章由AI生成，由AI生成的文章都是经过核对验证的，但可能会出现部分表述错误
 ~~辨别方法是看有没有句号，我不爱写句号；至少这个页面不是ai写的~~
+
+本站由AI的协助完成，但所有操作均由我自己执行，
+AI只负责提供建议，不负责实际搭建
 
 ## 本站使用了什么
 
-- [Hugo](https://gohugo.io/)：静态网站生成器，采用 Apache License 2.0
-- [PaperMod主题](https://themes.gohugo.io/themes/hugo-papermod/)：Hugo 主题，采用 MIT Licens
-- [Maple Mono](https://github.com/subframe7536/maple-font)：代码字体，采用 SIL Open Font License 1.1
+- [Hugo](https://gohugo.io/)：静态网站生成器，采用`Apache License 2.0`
+- [PaperMod主题](https://themes.gohugo.io/themes/hugo-papermod/)：Hugo 主题，采用`MIT Licens`
+- [Maple Mono](https://github.com/subframe7536/maple-font)：代码字体，采用`SIL Open Font License 1.1`
 
 ## 内容许可
 

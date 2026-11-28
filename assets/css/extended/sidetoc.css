@@ -51,3 +51,10 @@
     overflow-x: hidden;
     padding-left: 20px;
 }
+
+/* TOC 不存在时，恢复单栏布局 */
+@media (min-width: 1200px) {
+    .post-single:not(:has(.toc)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

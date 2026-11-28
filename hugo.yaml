@@ -51,6 +51,20 @@ params:
   # 禁用 PaperMod 的 Highlight.js
   assets:
     disableHLJS: true
+  
+  # 搜索
+  fuseOpts:
+    isCaseSensitive: false  # 是否区分大小写
+    shouldSort: true        # 是否按照匹配程度排序
+    location: 0
+    distance: 1000          # 匹配位置距离
+    threshold: 0.4          # 模糊匹配阈值，越低越严格
+    minMatchCharLength: 2   # 最短匹配字符长度
+    keys:                   # 搜索范围
+      - title
+      - permalink
+      - summary
+      - content
 
 
 markup:
@@ -87,7 +101,19 @@ menu:
       url: /tags/
       weight: 20
 
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 30
+
     - identifier: about
       name: 关于
       url: /about/
       weight: 100
+
+# 输出JSON索引，以便搜索
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
