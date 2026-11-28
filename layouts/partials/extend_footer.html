@@ -1,86 +1,97 @@
-{{- if .Page.Store.Get "hasMermaid" }}
 <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs";
-
-    // 初始化 Mermaid，只执行一次
-    mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: "strict"
-    });
-
-    // 获取 PaperMod 当前主题
-    function getTheme() {
-        return document.documentElement.dataset.theme === "dark"
-            ? "redux-dark"
-            : "redux";
-    }
-
-    // 保存原始代码
-    const diagrams = Array.from(
-        document.querySelectorAll("pre.mermaid")
-    ).map(element => ({
-        element,
-        source: element.textContent.trim()
-    }));
-
-    let currentTheme = null;
-    let renderId = 0;
-    let renderQueue = Promise.resolve();
-
-    // 使用 Mermaid Frontmatter 指定当前主题
-    async function renderMermaid() {
-        const theme = getTheme();
-
-        if (theme === currentTheme) return;
-
-        for (const [index, diagram] of diagrams.entries()) {
-        const source = [
-            "---",
-            "config:",
-            `  theme: ${theme}`,
-            "  look: classic",
-            "  layout: dagre",
-            "---",
-            diagram.source
-        ].join("\n");
-
-            try {
-                const { svg, bindFunctions } = await mermaid.render(
-                    `mermaid-diagram-${index}-${++renderId}`,
-                    source
-                );
-
-                diagram.element.innerHTML = svg;
-
-                bindFunctions?.(diagram.element);
-
-            } catch (error) {
-                console.error("Mermaid rendering failed:", error);
-                diagram.element.textContent = diagram.source;
+    (async () => {
+        // 查找当前页面的 Mermaid 代码块
+        const elements = Array.from(
+            document.querySelectorAll("pre.mermaid")
+        );
+    
+        // 没有图表就不加载 Mermaid
+        if (elements.length === 0) return;
+    
+        try {
+            // 按需加载 Mermaid
+            const { default: mermaid } = await import(
+                "https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs"
+            );
+    
+            mermaid.initialize({
+                startOnLoad: false,
+                securityLevel: "strict"
+            });
+    
+            // 保存原始 Mermaid 源码
+            const diagrams = elements.map(element => ({
+                element,
+                source: element.textContent.trim()
+            }));
+    
+            // 获取 PaperMod 当前主题
+            function getTheme() {
+                return document.documentElement.dataset.theme === "dark"
+                    ? "redux-dark"
+                    : "redux";
             }
+    
+            let currentTheme = null;
+            let renderId = 0;
+            let renderQueue = Promise.resolve();
+    
+            // 渲染图表
+            async function renderMermaid() {
+                const theme = getTheme();
+    
+                if (theme === currentTheme) return;
+    
+                for (const [index, diagram] of diagrams.entries()) {
+                    const source = [
+                        "---",
+                        "config:",
+                        `  theme: ${theme}`,
+                        "  look: classic",
+                        "  layout: dagre",
+                        "---",
+                        diagram.source
+                    ].join("\n");
+    
+                    try {
+                        const { svg, bindFunctions } = await mermaid.render(
+                            `mermaid-diagram-${index}-${++renderId}`,
+                            source
+                        );
+    
+                        diagram.element.innerHTML = svg;
+                        bindFunctions?.(diagram.element);
+    
+                    } catch (error) {
+                        console.error("Mermaid rendering failed:", error);
+                        diagram.element.textContent = diagram.source;
+                    }
+                }
+    
+                currentTheme = theme;
+                console.log(`Mermaid theme: ${theme}`);
+            }
+    
+            // 串行处理主题切换
+            function scheduleRender() {
+                renderQueue = renderQueue
+                    .then(renderMermaid)
+                    .catch(console.error);
+            }
+    
+            // 首次渲染
+            scheduleRender();
+    
+            // 监听 PaperMod 主题变化
+            const observer = new MutationObserver(scheduleRender);
+    
+            observer.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ["data-theme"]
+            });
+    
+        } catch (error) {
+            console.error("Failed to load Mermaid:", error);
         }
-
-        currentTheme = theme;
-
-        console.log(`Mermaid theme: ${theme}`);
-    }
-
-    // 串行执行，避免快速切换造成渲染冲突
-    function scheduleRender() {
-        renderQueue = renderQueue
-            .then(renderMermaid)
-            .catch(console.error);
-    }
-
-    // 首次渲染
-    scheduleRender();
-
-    // 监听 PaperMod 主题变化
-    const observer = new MutationObserver(scheduleRender);
-
-    observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["data-theme"]
-    });
-</script>
-{{- end }}
+    })();
+    </script>
