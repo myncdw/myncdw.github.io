@@ -32,6 +32,7 @@ AI只负责提供建议，不负责实际搭建
 - [Hugo](https://gohugo.io/)：静态网站生成器，采用`Apache License 2.0`
 - [PaperMod主题](https://themes.gohugo.io/themes/hugo-papermod/)：Hugo 主题，采用`MIT Licens`
 - [Maple Mono](https://github.com/subframe7536/maple-font)：代码字体，采用`SIL Open Font License 1.1`
+- [Mermaid](https://mermaid.js.org/)：图表渲染，流程图采用Dagre布局，采用`MIT Licens`
 
 ## 内容许可
 
