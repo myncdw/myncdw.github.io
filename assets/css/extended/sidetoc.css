@@ -1,6 +1,6 @@
 /* 加宽带有侧边 TOC 的文章页面 */
 .main:has(.post-single .toc) {
-    width: min(60vw, 1920px);
+    width: min(85vw, 1920px);
     max-width: 1920px;
     box-sizing: border-box;
     margin-left: auto;

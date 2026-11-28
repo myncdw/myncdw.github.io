@@ -4,6 +4,7 @@ date: 2026-10-29
 draft: false
 description: |
   由于我个人更习惯apt，所以这里与apt做比较会更简单一点
+  本文主要由AI生成，核心内容已修改并核对，部分表述可能有误
 tags:
   - Windows
   - WinGet
