@@ -11,6 +11,7 @@
 | [Hugo](https://gohugo.io/) | 静态站点生成器 | Apache-2.0 |
 | [PaperMod](https://github.com/adityatelange/hugo-PaperMod) | Hugo 主题 | MIT |
 | [Maple Mono](https://github.com/subframe7536/maple-font) | 等宽字体 | OFL-1.1 |
+| [Mermaid](https://mermaid.js.org/) | Mermaid 图标渲染 | MIT |
 
 ## 项目结构
 
