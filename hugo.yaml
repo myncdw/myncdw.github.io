@@ -37,6 +37,9 @@ params:
   tocopen: true
   UseHugoToc: true
 
+  # 日期格式
+  dateFormat: "2006-01-02"
+
   # 首页介绍
   homeInfoParams:
     Title: "myncdw-blog"
