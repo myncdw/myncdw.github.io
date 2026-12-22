@@ -16,7 +16,7 @@ ShowReadingTime: false
 
 推荐使用[目录](/catalog/)查找文章，或使用[搜索](/search/)
 
-所有内容都写了`Why？`，以便理解这篇文章是为了解决什么问题
+除了[Knowledge](./Knowledge/)下的内容，我都在开头写了`Why？`，以便理解这篇文章是为了解决什么问题
 ~~当然有些我实在编不出的会让ai替我瞎编~~
 
 ## 有关AI

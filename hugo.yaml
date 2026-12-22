@@ -48,7 +48,9 @@ params:
   # 首页文章来源
   mainSections:
     - ai
+    - knowledge
     - linux
+    - soft
     - windows
 
   # 禁用 PaperMod 的 Highlight.js
@@ -84,7 +86,22 @@ markup:
     style: nord
     lineNos: true
     tabWidth: 4
-
+  # LaTeX
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - - '\['
+              - '\]'
+            - - '$$'
+              - '$$'
+          inline:
+            - - '\('
+              - '\)'
+            - - '$'
+              - '$'
 
 # 顶部导航栏
 menu:
